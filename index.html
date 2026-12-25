@@ -38,12 +38,13 @@ button.main{background:var(--blood);border-color:#e0545e;font-size:18px;padding:
 #home .sub{color:var(--gold);margin:2px 0 14px;font-size:14px}
 #home p{margin:0 0 18px;color:#cfc6b2;max-width:30em}
 #home .row{justify-content:flex-start}
+#ver{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));font-size:13px;line-height:1;color:#cfc6b2;opacity:.6;text-shadow:0 1px 3px #000;pointer-events:none}
 #home small{display:block;margin-top:14px;color:var(--dim);font-size:13px}
 </style>
 <div class="ov on" id="home"><div class="box">
   <h1 aria-label="Grid Grimoire: The Grail Hunter"><span class="l1"><span class="g">G</span>rid <span class="g">G</span>rimoire</span><span class="l2">The <span class="g">G</span>rail Hunter</span></h1>
   <div class="row"><button class="main" id="bStart">はじめる</button><button id="bNew" style="display:none">初めから</button><button id="bHow">遊び方</button></div>
-</div><button id="bTest">テスト</button></div>
+</div><button id="bTest">テスト</button><span id="ver">ver 0.7.2</span></div>
 
 <style>
 #how .box{background:rgba(8,11,18,.96);border:1px solid #4a3c30;border-radius:10px;padding:clamp(10px,3.4vh,20px) 24px;max-width:780px;width:100%}
@@ -142,7 +143,7 @@ button.main{background:var(--blood);border-color:#e0545e;font-size:18px;padding:
 <button id="flaskBtn" aria-label="回復薬"><canvas></canvas><i id="flaskPip"></i></button>
 <button id="talkBtn"><canvas></canvas><span id="talkL"></span></button>
 <style>
-#bTest{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));background:rgba(12,14,20,.7);border-color:#4a5a6a;color:#a9bccb;font-size:14px;padding:6px 14px}
+#bTest{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 24px);background:rgba(12,14,20,.7);border-color:#4a5a6a;color:#a9bccb;font-size:14px;padding:6px 14px}
 #tstBtn{position:fixed;right:calc(max(10px,env(safe-area-inset-right)) + 54px);top:calc(max(8px,env(safe-area-inset-top)) + 7px);display:none;z-index:6;background:rgba(12,14,20,.6);border:1px solid #4a5a6a;border-radius:4px;color:#a9bccb;font-size:12px;line-height:1;padding:9px 9px}
 #tstBtn.on{display:block}
 #test{align-items:stretch;background:rgba(4,6,10,.975);overflow:hidden}
