@@ -52,7 +52,7 @@ button.main{background:var(--blood);border-color:#e0545e;font-size:18px;padding:
 <div class="ov on" id="home"><div class="box">
   <h1 aria-label="Grid Grimoire: The Grail Hunter"><span class="l1"><span class="g">G</span>rid <span class="g">G</span>rimoire</span><span class="l2">The <span class="g">G</span>rail Hunter</span></h1>
   <div class="row"><button class="main" id="bStart">はじめる</button><button id="bNew" style="display:none">初めから</button><button id="bHow">遊び方</button></div>
-</div><button id="bTest">テスト</button><span id="ver">ver 0.79.1</span></div>
+</div><button id="bTest">テスト</button><span id="ver">ver 0.79.2</span></div>
 
 <style>
 #how .box{background:rgba(8,11,18,.96);border:1px solid #4a3c30;border-radius:10px;padding:clamp(10px,3.4vh,20px) 24px;max-width:780px;width:100%}
@@ -3526,7 +3526,7 @@ function stepSea(g) {
   } else if (S.act === 'wait') { if (p.x > 117 * T && p.x < 147 * T && p.y < 27 * T && p.state !== 'dead') { S.act = 'fight'; S.t = 0; g.L.doors.find(v => v.big).open = false; g.bossOn = true; e.state = 'intro'; e.st = 1.5; ev(g, 'bossstart', { x: cx(e), y: e.y }); } }
   else if (S.act === 'won') {
     // 水門が開き、水があふれて、体ごと排水口へ流される
-    if (at(0.9)) { g.L.doors.find(v => v.big).open = true; const q = g.L.pools[S.q]; q.lv = [25.3, 21.2]; q.i = 0; q.moving = true; g.L.doors.find(v => v.sea).open = true; shake(g, 6); ev(g, 'gateopen', { x: 147 * T, y: 24 * T }); ev(g, 'flood', {}); }
+    if (at(0.9)) { g.L.doors.find(v => v.big).open = true; const q = g.L.pools[S.q]; q.lv = [25.3, 21.2]; q.i = 0; q.moving = true; g.L.doors.find(v => v.sea).open = true; shake(g, 6); ev(g, 'sluiceopen', { x: 147 * T, y: 24 * T }); ev(g, 'flood', {}); }
     if (at(1.7)) { const b = S.body; S.flow = { e: b, k: 0, x: cx(b), y: 26 * T - 12, r: 0, vx: 0, vy: 0 }; S.body = null; }
     if (at(2.5)) { S.act = 'chase'; S.t = 0; ev(g, 'seacry', {}); }
   } else if (S.act === 'drift') {   // 潜水夫の体が漂っている。近づくか、しばらく待つと、奥から食べられる
@@ -3583,7 +3583,7 @@ function updateDiver(g, e) {
       for (const dir of [-1, 1]) g.proj.push({ kind: 'wave', sea: true, x: cx(e) - 13 + dir * 34, y: fy - h, w: 26, h, dir, dmg: C.wave, life: 1.7, hitDone: false });
     } break;
     case 'stomp': if (e.st <= 0) { if (hot && e.n++ < 1) { e.last = 'spin'; wind('spin', 0.7, true); } else rec(1.0); } break;
-    case 'valveW': e.vx = 0; e.tele = e.st < 0.34 ? 2 : 0; if (e.st <= 0) { q.i = 1 - q.i; q.moving = true; e.vcd = hot ? 8 : 10; shake(g, 6); ev(g, 'slam', { x: cx(e), y: fy }); ev(g, 'valve', { x: cx(e), y: fy, up: q.i }); rec(0.9); } break;
+    case 'valveW': e.vx = 0; e.tele = e.st < 0.34 ? 2 : 0; if (e.st <= 0) { q.i = 1 - q.i; q.moving = true; e.vcd = hot ? 8 : 10; shake(g, 6); ev(g, 'slam', { x: cx(e), y: fy }); ev(g, 'tideturn', { x: cx(e), y: fy, up: q.i }); rec(0.9); } break;
     case 'rec': e.vx = approach(e.vx, 0, 900 * DT); if (e.st <= 0) { e.state = 'idle'; e.st = (hot ? 0.15 : 0.35) + g.rnd() * 0.4; } break;
     default: e.vx = approach(e.vx, 0, 560 * DT); if (e.st <= 0) { e.crit = false; e.yank = false; e.tip = null; e.state = 'idle'; e.st = 0.25; }
   }
@@ -4211,7 +4211,7 @@ function drawOrder(g, t) {
   for (const d of ordS.doll) if (see(d.x, f, 120)) orderDoll(d, f, t, p);
   for (const k of L.looms) { const x = k.x + 50, y = k.y + 150; if (!see(x, y, 190)) continue; const ok = k.hp > 0, im = art(ok ? 'loom0' : 'loom1'), u = g.t - k.hit, j = u < 0.25 ? Math.sin(u * 90) * 3 * (1 - u * 4) : 0, up = Math.max(0, y - 21 * T); if (!im) continue; const row = [], top = (() => { let r = Math.floor((y - 170) / T); while (r > 0 && L.grid[r * L.W + Math.floor(x / T)] !== 1) r--; return (r + 1) * T; })();
     if (ok) for (let i = -5; i <= 5; i++) oth(x + i * 8, y - 140, x + i * 17 + Math.sin(t * 1.2 + i) * 1.5 + j, top, 0.75); groundShadow(x, y, 116, 0.5); if (ok) { softGlow(x + j, y - 78, 74, '170,90,255', 0.3 + 0.08 * Math.sin(t * 3) + (u < 0.3 ? 0.4 : 0)); } cog('gear_b', x + 58 + j, y - 46, ok ? t * 1.3 : 0.4, 'rgba(36,26,46,.62)'); bx.drawImage(im, Math.round(x - 58 + j), y - 150); if (ok && k.hp < GE.LOOM_HP) for (let i = 0; i < GE.LOOM_HP - k.hp; i++) { bx.strokeStyle = '#f4d8ff'; bx.lineWidth = 1; const a = i * 1.9 + 0.6; bx.beginPath(); bx.moveTo(x + j, y - 78); bx.lineTo(x + j + Math.cos(a) * 9, y - 78 + Math.sin(a) * 13); bx.lineTo(x + j + Math.cos(a + 0.4) * 8, y - 78 + Math.sin(a + 0.3) * 21); bx.stroke(); } }
-  { const q = L.lift, x = q.x, y = Math.round(q.y), w = q.w; if (see(x + 60, y, 200)) { for (const d of [6, 30, w - 30, w - 6]) oth(x + d, y - (d === 6 || d === w - 6 ? 40 : 0), x + w / 2 + (d - w / 2) * 0.55, 3 * T, 0.85); for (const d of [3, w - 7]) { bx.fillStyle = '#120a16'; bx.fillRect(x + d - 1, y - 42, 6, 42); bx.fillStyle = '#8a6438'; bx.fillRect(x + d, y - 42, 4, 42); bx.fillStyle = '#d0a060'; bx.fillRect(x + d, y - 42, 1, 42); } bx.fillStyle = '#120a16'; bx.fillRect(x, y, w, 12); bx.fillStyle = '#54402e'; bx.fillRect(x + 1, y + 1, w - 2, 9); bx.fillStyle = '#c0925a'; bx.fillRect(x, y, w, 2); for (let i = 10; i < w; i += 20) { bx.fillStyle = '#2c2018'; bx.fillRect(x + i, y + 3, 1, 7); } const im = art('ocry1s'); if (im && y < L.liftLo - 60) { softGlow(x + w / 2, y + 22, 34, '160,90,240', 0.4); bx.drawImage(im, Math.round(x + w / 2 - im.width / 2), y + 8); } } }
+  { const q = L.lift, x = q.x, y = Math.round(q.y), w = q.w; if (see(x + 60, y, 200)) { for (const d of [6, 30, w - 30, w - 6]) oth(x + d, y - (d === 6 || d === w - 6 ? 40 : 0), x + w / 2 + (d - w / 2) * 0.55, 3 * T, 0.85); for (const d of [3, w - 7]) { bx.fillStyle = '#120a16'; bx.fillRect(x + d - 1, y - 42, 6, 42); bx.fillStyle = '#8a6438'; bx.fillRect(x + d, y - 42, 4, 42); bx.fillStyle = '#d0a060'; bx.fillRect(x + d, y - 42, 1, 42); } bx.fillStyle = '#120a16'; bx.fillRect(x, y, w, 12); bx.fillStyle = '#54402e'; bx.fillRect(x + 1, y + 1, w - 2, 9); bx.fillStyle = '#c0925a'; bx.fillRect(x, y, w, 2); for (let i = 10; i < w; i += 20) { bx.fillStyle = '#2c2018'; bx.fillRect(x + i, y + 3, 1, 7); } } }
   { const im = art('miseri_idle'), x = 242.5 * T, y = 18 * T; if (im && see(x, y - 100, 170)) { const fr = Math.floor(t * 8) % 24, w = im.width / 8, h = im.height / 3, Y = y - 34 - h; for (const d of [0, 1]) { bx.fillStyle = d ? '#e04a56' : '#8a1c28'; bx.fillRect(x + d, 3 * T, 1, 15 * T); } softGlow(x - 28, Y + 48, 44, '170,90,255', 0.34 + 0.08 * Math.sin(t * 2.2)); bx.drawImage(im, fr % 8 * w, (fr >> 3) * h, w, h, Math.round(x - 85), Math.round(Y), w, h); } }   // ミゼリコルド(仮置き。待機だけ)
 }
 function drawOrderFront(g, t) {   // 天井から垂れる幕。パルシが通ると揺れる
@@ -5377,10 +5377,10 @@ function handleEvents(g) {
       case 'spinoff': sfx('heavy'); dust(e.x, e.y, 8, 1); break;
       case 'stomp': buzz(40); if (e.up) { sfx('m_tide'); for (let i = 0; i < 18; i++) P({ x: e.x + (Math.random() - 0.5) * 60, y: e.y - Math.random() * 20, vx: (Math.random() - 0.5) * 90, vy: -60 - Math.random() * 120, g: -10, s: 1 + (Math.random() * 3 | 0), c: '#cfeef4', life: 0.8 }); } break;
       case 'yank': sfx('heavy'); sfx('slam'); buzz(40); dust(e.x - 20, e.y + 40, 10, 1); dust(e.x + 20, e.y + 40, 10, -1); break;
-      case 'valve': sfx('m_tide'); sfx('heavy'); for (let i = 0; i < 26; i++) P({ x: camI.x + Math.random() * VW, y: e.y - 6, vx: (Math.random() - 0.5) * 30, vy: -60 - Math.random() * 130, g: -20, s: 1 + (Math.random() * 2 | 0), c: '#cfeef4', life: 0.9 }); break;
+      case 'tideturn': sfx('m_tide'); sfx('heavy'); for (let i = 0; i < 26; i++) P({ x: camI.x + Math.random() * VW, y: e.y - 6, vx: (Math.random() - 0.5) * 30, vy: -60 - Math.random() * 130, g: -20, s: 1 + (Math.random() * 2 | 0), c: '#cfeef4', life: 0.9 }); break;
       case 'partfly': sfx('m_souls'); burst(e.x, e.y, 14, ['#8ac4ff', '#e6f6ff'], 160, { k: 'spark' }); break;
       case 'partgone': sfx('m_tide'); break;
-      case 'gateopen': sfx('slam'); dust(e.x, e.y + 40, 8, -1); break;
+      case 'sluiceopen': sfx('slam'); dust(e.x, e.y + 40, 8, -1); break;
       case 'flood': sfx('m_tide'); noise(1.6, 0.4, 700); setBgm('forest'); keep(); break;
       case 'seacry': queue.push(() => dialog([['パルシ', 'あ！　パーツが！']], () => note('foe_diver'))); break;
       case 'flowhit': sfx('slam'); dust(e.x - 20, e.y + 16, 8, 1); dust(e.x + 20, e.y + 16, 8, -1); break;
